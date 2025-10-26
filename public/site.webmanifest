@@ -1,0 +1,16 @@
+{
+  "name": "Alaa's Portfolio",
+  "short_name": "Portfolio",
+  "description": "Technical Co-founder & AI Solutions Portfolio",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "theme_color": "#1a0033",
+  "background_color": "#1a0033",
+  "display": "standalone",
+  "start_url": "/"
+}

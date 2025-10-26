@@ -1,0 +1,162 @@
+To create a dynamic portfolio system that automatically discovers folders and images without hardcoding, follow this improved implementation:
+
+First, create a TypeScript interface in types/portfolio.ts:
+
+typescript
+Copy
+export interface PortfolioImage {
+  url: string;
+  caption?: string;
+  width: number;
+  height: number;
+}
+Update your portfolio service with proper API calls:
+
+typescript
+Copy
+import { PortfolioImage } from '@/types/portfolio';
+
+const API_BASE = '/api/portfolio';
+
+// Fetch available folders from API
+export const getPortfolioFolders = async (): Promise<string[]> => {
+  try {
+    const response = await fetch(`${API_BASE}/folders`);
+    const folders = await response.json();
+    return folders;
+  } catch (error) {
+    console.error('Error fetching folders:', error);
+    return [];
+  }
+};
+
+// Fetch images for a specific folder from API
+export const getPortfolioImages = async (folderName: string): Promise<PortfolioImage[]> => {
+  try {
+    const response = await fetch(`${API_BASE}/images?folder=${encodeURIComponent(folderName)}`);
+    const images = await response.json();
+    return images.map((img: string) => ({
+      url: `/images/portfolio/${folderName}/${img}`,
+      caption: img.replace(/\.[^/.]+$/, ""), // Remove file extension
+      width: 800, // Default dimensions, adjust as needed
+      height: 600
+    }));
+  } catch (error) {
+    console.error(`Error loading images for ${folderName}:`, error);
+    return [];
+  }
+};
+
+// Get thumbnail URLs for a folder
+export const getPortfolioThumbnails = async (folderName: string): Promise<string[]> => {
+  const images = await getPortfolioImages(folderName);
+  return images.length > 0 ? [images[0].url] : [];
+};
+Create API routes (Next.js example):
+
+pages/api/portfolio/folders.ts:
+
+typescript
+Copy
+import fs from 'fs';
+import path from 'path';
+import { NextApiRequest, NextApiResponse } from 'next';
+
+const portfolioPath = path.join(process.cwd(), 'public/images/portfolio');
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  try {
+    const folders = fs.readdirSync(portfolioPath).filter(file => 
+      fs.statSync(path.join(portfolioPath, file)).isDirectory()
+    );
+    res.status(200).json(folders);
+  } catch (error) {
+    console.error('Error reading portfolio directories:', error);
+    res.status(500).json({ error: 'Unable to load portfolio folders' });
+  }
+}
+pages/api/portfolio/images.ts:
+
+typescript
+Copy
+import fs from 'fs';
+import path from 'path';
+import { NextApiRequest, NextApiResponse } from 'next';
+
+const portfolioPath = path.join(process.cwd(), 'public/images/portfolio');
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const { folder } = req.query;
+
+  if (!folder || typeof folder !== 'string') {
+    return res.status(400).json({ error: 'Missing folder parameter' });
+  }
+
+  try {
+    const folderPath = path.join(portfolioPath, folder);
+    const files = fs.readdirSync(folderPath)
+      .filter(file => /\.(jpg|jpeg|png|gif|webp)$/i.test(file));
+    res.status(200).json(files);
+  } catch (error) {
+    console.error(`Error reading images for ${folder}:`, error);
+    res.status(500).json({ error: 'Unable to load images' });
+  }
+}
+Folder structure in your public directory:
+
+Copy
+public/
+  images/
+    portfolio/
+      branding/
+        image1.jpg
+        image2.jpg
+      webdev/
+        screenshot1.png
+        screenshot2.jpg
+      ...other folders
+Key improvements:
+
+Complete dynamic folder and image discovery
+
+No hardcoded values
+
+Proper error handling
+
+Server-side file system access for accurate directory listing
+
+Automatic thumbnail selection from first image in folder
+
+Type safety with TypeScript interfaces
+
+API-based architecture that works in browser environments
+
+To use in components:
+
+typescript
+Copy
+// Get all portfolio categories
+const categories = await getPortfolioFolders();
+
+// Get images for a specific category
+const webdevImages = await getPortfolioImages('webdev');
+
+// Get thumbnail for a category
+const thumbnails = await getPortfolioThumbnails('branding');
+This solution:
+
+Automatically discovers folders under /public/images/portfolio
+
+Lists all valid image files in each folder
+
+Generates proper image URLs
+
+Provides thumbnails from the first image in each folder
+
+Handles image formats: JPG, PNG, GIF, WebP
+
+Includes basic error handling and logging
+
+Works in both development and production environments
+
+Note: For non-Next.js implementations, adjust the API routes to match your framework's routing system while maintaining the same filesystem logic.

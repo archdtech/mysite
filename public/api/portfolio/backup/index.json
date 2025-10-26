@@ -1,0 +1,35 @@
+
+{
+  "folders": [
+    "branding",
+    "webdev",
+    "web-design", 
+    "illustrations",
+    "ui-ux",
+    "photography"
+  ],
+  "files": {
+    "branding": [
+      "3ee64150cd5a154a98f8df7298eaf3c3.jpg",
+      "479003a91f7993ecfeff43fcaa4cf110.jpg",
+      "7afac5b84dad8005a4e982fc29a60e63.jpg",
+      "9131c0dc5c2507215206d23a6355cad8.jpg",
+      "9d75fb077ac6cd20ed1db86059911e19.jpg",
+      "cbb40d1aa750ff0f87c43fc4302f975f.jpg",
+      "cd28d368c9683d6acff428997add64e4.jpg",
+      "cf54719ab56e6fff11f3b69f53b588f1.jpg",
+      "d02f11ca32bdfad81fb14c13dc17a7cd.jpg",
+      "dd04fe4a9078e0ab4eedbb73b252698e.jpg"
+    ],
+    "webdev": [
+      "webdev-ecommerce-2.jpg"
+    ],
+    "web-design": [],
+    "illustrations": [],
+    "ui-ux": [],
+    "photography": []
+  }
+}
+{
+  "folders": ["branding", "webdev", "web-design", "illustrations", "ui-ux", "photography"]
+}

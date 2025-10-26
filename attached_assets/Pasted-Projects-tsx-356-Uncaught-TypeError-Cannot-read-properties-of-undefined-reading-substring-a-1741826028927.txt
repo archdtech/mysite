@@ -1,0 +1,193 @@
+Projects.tsx:356 Uncaught TypeError: Cannot read properties of undefined (reading 'substring')
+    at Projects.tsx:356:65
+    at Array.map (<anonymous>)
+    at Projects (Projects.tsx:283:33)
+    at renderWithHooks (chunk-XQLYTHWV.js?v=5943e0b1:11548:26)
+    at updateFunctionComponent (chunk-XQLYTHWV.js?v=5943e0b1:14582:28)
+    at beginWork (chunk-XQLYTHWV.js?v=5943e0b1:15924:22)
+    at HTMLUnknownElement.callCallback2 (chunk-XQLYTHWV.js?v=5943e0b1:3674:22)
+    at Object.invokeGuardedCallbackDev (chunk-XQLYTHWV.js?v=5943e0b1:3699:24)
+    at invokeGuardedCallback (chunk-XQLYTHWV.js?v=5943e0b1:3733:39)
+    at beginWork$1 (chunk-XQLYTHWV.js?v=5943e0b1:19765:15)
+(anonymous) @ Projects.tsx:356
+Projects @ Projects.tsx:283
+renderWithHooks @ chunk-XQLYTHWV.js?v=5943e0b1:11548
+updateFunctionComponent @ chunk-XQLYTHWV.js?v=5943e0b1:14582
+beginWork @ chunk-XQLYTHWV.js?v=5943e0b1:15924
+callCallback2 @ chunk-XQLYTHWV.js?v=5943e0b1:3674
+invokeGuardedCallbackDev @ chunk-XQLYTHWV.js?v=5943e0b1:3699
+invokeGuardedCallback @ chunk-XQLYTHWV.js?v=5943e0b1:3733
+beginWork$1 @ chunk-XQLYTHWV.js?v=5943e0b1:19765
+performUnitOfWork @ chunk-XQLYTHWV.js?v=5943e0b1:19198
+workLoopSync @ chunk-XQLYTHWV.js?v=5943e0b1:19137
+renderRootSync @ chunk-XQLYTHWV.js?v=5943e0b1:19116
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18678
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+Projects.tsx:356 Uncaught TypeError: Cannot read properties of undefined (reading 'substring')
+    at Projects.tsx:356:65
+    at Array.map (<anonymous>)
+    at Projects (Projects.tsx:283:33)
+    at renderWithHooks (chunk-XQLYTHWV.js?v=5943e0b1:11548:26)
+    at updateFunctionComponent (chunk-XQLYTHWV.js?v=5943e0b1:14582:28)
+    at beginWork (chunk-XQLYTHWV.js?v=5943e0b1:15924:22)
+    at HTMLUnknownElement.callCallback2 (chunk-XQLYTHWV.js?v=5943e0b1:3674:22)
+    at Object.invokeGuardedCallbackDev (chunk-XQLYTHWV.js?v=5943e0b1:3699:24)
+    at invokeGuardedCallback (chunk-XQLYTHWV.js?v=5943e0b1:3733:39)
+    at beginWork$1 (chunk-XQLYTHWV.js?v=5943e0b1:19765:15)
+(anonymous) @ Projects.tsx:356
+Projects @ Projects.tsx:283
+renderWithHooks @ chunk-XQLYTHWV.js?v=5943e0b1:11548
+updateFunctionComponent @ chunk-XQLYTHWV.js?v=5943e0b1:14582
+beginWork @ chunk-XQLYTHWV.js?v=5943e0b1:15924
+callCallback2 @ chunk-XQLYTHWV.js?v=5943e0b1:3674
+invokeGuardedCallbackDev @ chunk-XQLYTHWV.js?v=5943e0b1:3699
+invokeGuardedCallback @ chunk-XQLYTHWV.js?v=5943e0b1:3733
+beginWork$1 @ chunk-XQLYTHWV.js?v=5943e0b1:19765
+performUnitOfWork @ chunk-XQLYTHWV.js?v=5943e0b1:19198
+workLoopSync @ chunk-XQLYTHWV.js?v=5943e0b1:19137
+renderRootSync @ chunk-XQLYTHWV.js?v=5943e0b1:19116
+recoverFromConcurrentError @ chunk-XQLYTHWV.js?v=5943e0b1:18736
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18684
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+chunk-XQLYTHWV.js?v=5943e0b1:14032 The above error occurred in the <Projects> component:
+
+    at Projects (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/pages/Projects.tsx?t=1741825994771:43:37)
+    at RenderedRoute (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=357ff189:4069:5)
+    at Routes (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=357ff189:4539:5)
+    at main
+    at div
+    at Layout (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/Layout.tsx?t=1741825703166:17:19)
+    at Router (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=357ff189:4482:15)
+    at BrowserRouter (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=357ff189:5228:5)
+    at Provider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-ZXOZDV3A.js?v=5943e0b1:54:15)
+    at TooltipProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=7a9f7393:2203:5)
+    at QueryClientProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@tanstack_react-query.js?v=357ff189:2801:3)
+    at _a (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-helmet-async.js?v=fd777a26:624:5)
+    at App (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/App.tsx?t=1741825994771:47:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+logCapturedError @ chunk-XQLYTHWV.js?v=5943e0b1:14032
+update.callback @ chunk-XQLYTHWV.js?v=5943e0b1:14052
+callCallback @ chunk-XQLYTHWV.js?v=5943e0b1:11248
+commitUpdateQueue @ chunk-XQLYTHWV.js?v=5943e0b1:11265
+commitLayoutEffectOnFiber @ chunk-XQLYTHWV.js?v=5943e0b1:17093
+commitLayoutMountEffects_complete @ chunk-XQLYTHWV.js?v=5943e0b1:17980
+commitLayoutEffects_begin @ chunk-XQLYTHWV.js?v=5943e0b1:17969
+commitLayoutEffects @ chunk-XQLYTHWV.js?v=5943e0b1:17920
+commitRootImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19353
+commitRoot @ chunk-XQLYTHWV.js?v=5943e0b1:19277
+finishConcurrentRender @ chunk-XQLYTHWV.js?v=5943e0b1:18760
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18718
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+chunk-XQLYTHWV.js?v=5943e0b1:19413 Uncaught TypeError: Cannot read properties of undefined (reading 'substring')
+    at Projects.tsx:356:65
+    at Array.map (<anonymous>)
+    at Projects (Projects.tsx:283:33)
+    at renderWithHooks (chunk-XQLYTHWV.js?v=5943e0b1:11548:26)
+    at updateFunctionComponent (chunk-XQLYTHWV.js?v=5943e0b1:14582:28)
+    at beginWork (chunk-XQLYTHWV.js?v=5943e0b1:15924:22)
+    at beginWork$1 (chunk-XQLYTHWV.js?v=5943e0b1:19753:22)
+    at performUnitOfWork (chunk-XQLYTHWV.js?v=5943e0b1:19198:20)
+    at workLoopSync (chunk-XQLYTHWV.js?v=5943e0b1:19137:13)
+    at renderRootSync (chunk-XQLYTHWV.js?v=5943e0b1:19116:15)
+(anonymous) @ Projects.tsx:356
+Projects @ Projects.tsx:283
+renderWithHooks @ chunk-XQLYTHWV.js?v=5943e0b1:11548
+updateFunctionComponent @ chunk-XQLYTHWV.js?v=5943e0b1:14582
+beginWork @ chunk-XQLYTHWV.js?v=5943e0b1:15924
+beginWork$1 @ chunk-XQLYTHWV.js?v=5943e0b1:19753
+performUnitOfWork @ chunk-XQLYTHWV.js?v=5943e0b1:19198
+workLoopSync @ chunk-XQLYTHWV.js?v=5943e0b1:19137
+renderRootSync @ chunk-XQLYTHWV.js?v=5943e0b1:19116
+recoverFromConcurrentError @ chunk-XQLYTHWV.js?v=5943e0b1:18736
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18684
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+projects:1 Access to fetch at 'https://alaaalmallah.com/content/wp-json/wp/v2/pages' from origin 'https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.Understand this errorAI
+wordpress.ts:45 
+            
+            
+           GET https://alaaalmallah.com/content/wp-json/wp/v2/pages net::ERR_FAILED 404 (Not Found)
+fetchFromWP @ wordpress.ts:45
+getWordPressProjects @ wordpress.ts:215
+loadProjects @ Projects.tsx:81
+await in loadProjects
+(anonymous) @ Projects.tsx:122
+commitHookEffectListMount @ chunk-XQLYTHWV.js?v=5943e0b1:16915
+invokePassiveEffectMountInDEV @ chunk-XQLYTHWV.js?v=5943e0b1:18324
+invokeEffectsInDev @ chunk-XQLYTHWV.js?v=5943e0b1:19701
+commitDoubleInvokeEffectsInDEV @ chunk-XQLYTHWV.js?v=5943e0b1:19686
+flushPassiveEffectsImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19503
+flushPassiveEffects @ chunk-XQLYTHWV.js?v=5943e0b1:19447
+performSyncWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18868
+flushSyncCallbacks @ chunk-XQLYTHWV.js?v=5943e0b1:9119
+commitRootImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19432
+commitRoot @ chunk-XQLYTHWV.js?v=5943e0b1:19277
+finishConcurrentRender @ chunk-XQLYTHWV.js?v=5943e0b1:18805
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18718
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+wordpress.ts:51 Error fetching from WordPress API (/pages): TypeError: Failed to fetch
+    at WordPressAPI.fetchFromWP (wordpress.ts:45:30)
+    at WordPressAPI.getWordPressProjects (wordpress.ts:215:32)
+    at loadProjects (Projects.tsx:81:49)
+fetchFromWP @ wordpress.ts:51
+await in fetchFromWP
+getWordPressProjects @ wordpress.ts:215
+loadProjects @ Projects.tsx:81
+await in loadProjects
+(anonymous) @ Projects.tsx:122
+commitHookEffectListMount @ chunk-XQLYTHWV.js?v=5943e0b1:16915
+invokePassiveEffectMountInDEV @ chunk-XQLYTHWV.js?v=5943e0b1:18324
+invokeEffectsInDev @ chunk-XQLYTHWV.js?v=5943e0b1:19701
+commitDoubleInvokeEffectsInDEV @ chunk-XQLYTHWV.js?v=5943e0b1:19686
+flushPassiveEffectsImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19503
+flushPassiveEffects @ chunk-XQLYTHWV.js?v=5943e0b1:19447
+performSyncWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18868
+flushSyncCallbacks @ chunk-XQLYTHWV.js?v=5943e0b1:9119
+commitRootImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19432
+commitRoot @ chunk-XQLYTHWV.js?v=5943e0b1:19277
+finishConcurrentRender @ chunk-XQLYTHWV.js?v=5943e0b1:18805
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18718
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+projects:1 Access to fetch at 'https://alaaalmallah.com/content/wp-json/wp/v2/pages' from origin 'https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.Understand this errorAI
+wordpress.ts:45 
+            
+            
+           GET https://alaaalmallah.com/content/wp-json/wp/v2/pages net::ERR_FAILED 404 (Not Found)
+fetchFromWP @ wordpress.ts:45
+getWordPressProjects @ wordpress.ts:215
+loadProjects @ Projects.tsx:81
+await in loadProjects
+(anonymous) @ Projects.tsx:122
+commitHookEffectListMount @ chunk-XQLYTHWV.js?v=5943e0b1:16915
+commitPassiveMountOnFiber @ chunk-XQLYTHWV.js?v=5943e0b1:18156
+commitPassiveMountEffects_complete @ chunk-XQLYTHWV.js?v=5943e0b1:18129
+commitPassiveMountEffects_begin @ chunk-XQLYTHWV.js?v=5943e0b1:18119
+commitPassiveMountEffects @ chunk-XQLYTHWV.js?v=5943e0b1:18109
+flushPassiveEffectsImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19490
+flushPassiveEffects @ chunk-XQLYTHWV.js?v=5943e0b1:19447
+performSyncWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18868
+flushSyncCallbacks @ chunk-XQLYTHWV.js?v=5943e0b1:9119
+commitRootImpl @ chunk-XQLYTHWV.js?v=5943e0b1:19432
+commitRoot @ chunk-XQLYTHWV.js?v=5943e0b1:19277
+finishConcurrentRender @ chunk-XQLYTHWV.js?v=5943e0b1:18805
+performConcurrentWorkOnRoot @ chunk-XQLYTHWV.js?v=5943e0b1:18718
+workLoop @ chunk-XQLYTHWV.js?v=5943e0b1:197
+flushWork @ chunk-XQLYTHWV.js?v=5943e0b1:176
+performWorkUntilDeadline @ chunk-XQLYTHWV.js?v=5943e0b1:384Understand this errorAI
+wordpress.ts:51 Error fetching from WordPress API (/pages): TypeError: Failed to fetch
+    at WordPressAPI.fetchFromWP (wordpress.ts:45:30)
+    at WordPressAPI.getWordPressProjects (wordpress.ts:215:32)
+    at loadProjects (Projects.tsx:81:49)

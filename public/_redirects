@@ -1,0 +1,12 @@
+/* /index.html 200
+
+# Handle all routes for client-side routing
+/* /index.html 200
+
+# Handle specific routes
+/insights/* /index.html 200
+/projects/* /index.html 200
+/about /index.html 200
+/experience /index.html 200
+/packages /index.html 200
+/ai /index.html 200

@@ -1,0 +1,30 @@
+[vite] connecting...
+[vite] connected.
+WordPress API Configuration: 
+Object {BASE_URL: "https://dimact.com/content/wp-json/wp/v2", SITE_BASE_URL: "https://dimact.com/content/", PUBLIC_URL: "https://www.alaaalmallah.com"}
+pathname is not defined
+at Layout (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/Layout.tsx:220:90)
+at renderWithHooks (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:11548:26)
+at mountIndeterminateComponent (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:14926:21)
+at beginWork (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:15914:22)
+at HTMLUnknownElement.callCallback2 (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:3674:22)
+at Object.invokeGuardedCallbackDev (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:3699:24)
+at invokeGuardedCallback (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:3733:39)
+at beginWork$1 (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:19765:15)
+at performUnitOfWork (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:19198:20)
+at workLoopSync (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-XQLYTHWV.js?v=cc158fdb:19137:13)
+pathname is not defined
+The above error occurred in the <Layout> component:
+
+    at Layout (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/Layout.tsx:17:19)
+    at Router (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4482:15)
+    at BrowserRouter (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:5228:5)
+    at Provider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-TZTTFQYV.js?v=cc158fdb:54:15)
+    at TooltipProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=cc158fdb:2203:5)
+    at QueryClientProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@tanstack_react-query.js?v=cc158fdb:2801:3)
+    at _a (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-helmet-async.js?v=cc158fdb:624:5)
+    at App (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/App.tsx:45:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+pathname is not defined

@@ -1,0 +1,56 @@
+✗ Failed to load: /images/portfolio/webdev/webdev_2.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-ecommerce-2.jpg
+Found image #2: /images/portfolio/webdev/webdev-ecommerce-2.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-ecommerce-2.jpg
+Found image #2: /images/portfolio/webdev/webdev-ecommerce-2.jpg
+✓ Successfully loaded: /images/portfolio/branding/479003a91f7993ecfeff43fcaa4cf110.jpg
+Found image #2: /images/portfolio/branding/479003a91f7993ecfeff43fcaa4cf110.jpg
+✓ Successfully loaded: /images/portfolio/branding/479003a91f7993ecfeff43fcaa4cf110.jpg
+Found image #2: /images/portfolio/branding/479003a91f7993ecfeff43fcaa4cf110.jpg
+✗ Failed to load: /images/portfolio/webdev/3.jpg
+✗ Failed to load: /images/portfolio/branding/3.jpg
+✗ Failed to load: /images/portfolio/webdev/image-3.jpg
+✗ Failed to load: /images/portfolio/branding/image-3.jpg
+✗ Failed to load: /images/portfolio/branding/branding-3.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev-3.jpg
+✗ Failed to load: /images/portfolio/branding/branding_3.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev_3.jpg
+✓ Successfully loaded: /images/portfolio/branding/7afac5b84dad8005a4e982fc29a60e63.jpg
+Found image #3: /images/portfolio/branding/7afac5b84dad8005a4e982fc29a60e63.jpg
+✓ Successfully loaded: /images/portfolio/branding/7afac5b84dad8005a4e982fc29a60e63.jpg
+Found image #3: /images/portfolio/branding/7afac5b84dad8005a4e982fc29a60e63.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-dashboard-3.jpg
+Found image #3: /images/portfolio/webdev/webdev-dashboard-3.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-dashboard-3.jpg
+Found image #3: /images/portfolio/webdev/webdev-dashboard-3.jpg
+✗ Failed to load: /images/portfolio/branding/4.jpg
+✗ Failed to load: /images/portfolio/webdev/4.jpg
+✗ Failed to load: /images/portfolio/webdev/image-4.jpg
+✗ Failed to load: /images/portfolio/branding/image-4.jpg
+✗ Failed to load: /images/portfolio/branding/branding-4.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev-4.jpg
+✗ Failed to load: /images/portfolio/branding/branding_4.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev_4.jpg
+✓ Successfully loaded: /images/portfolio/branding/9131c0dc5c2507215206d23a6355cad8.jpg
+Found image #4: /images/portfolio/branding/9131c0dc5c2507215206d23a6355cad8.jpg
+✓ Successfully loaded: /images/portfolio/branding/9131c0dc5c2507215206d23a6355cad8.jpg
+Found image #4: /images/portfolio/branding/9131c0dc5c2507215206d23a6355cad8.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-responsive-4.jpg
+Found image #4: /images/portfolio/webdev/webdev-responsive-4.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-responsive-4.jpg
+Found image #4: /images/portfolio/webdev/webdev-responsive-4.jpg
+✗ Failed to load: /images/portfolio/branding/5.jpg
+✗ Failed to load: /images/portfolio/webdev/5.jpg
+✗ Failed to load: /images/portfolio/branding/image-5.jpg
+✗ Failed to load: /images/portfolio/webdev/image-5.jpg
+✗ Failed to load: /images/portfolio/branding/branding-5.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev-5.jpg
+✗ Failed to load: /images/portfolio/branding/branding_5.jpg
+✗ Failed to load: /images/portfolio/webdev/webdev_5.jpg
+✓ Successfully loaded: /images/portfolio/branding/9d75fb077ac6cd20ed1db86059911e19.jpg
+Found image #5: /images/portfolio/branding/9d75fb077ac6cd20ed1db86059911e19.jpg
+✓ Successfully loaded: /images/portfolio/branding/9d75fb077ac6cd20ed1db86059911e19.jpg
+Found image #5: /images/portfolio/branding/9d75fb077ac6cd20ed1db86059911e19.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-landing-5.jpg
+Found image #5: /images/portfolio/webdev/webdev-landing-5.jpg
+✓ Successfully loaded: /images/portfolio/webdev/webdev-landing-5.jpg

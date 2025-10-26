@@ -1,0 +1,38 @@
+/* InsightDetail Component Styles */
+
+.insight-detail {
+  background-color: #ffffff;
+  color: #4a148c; /* Dark Purple */
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-sans) !important;
+}
+
+.insight-detail h1,
+.insight-detail h2,
+.insight-detail h3,
+.insight-detail h4 {
+  color: #4a148c; /* Dark Purple */
+  margin-bottom: 1rem;
+  font-family: var(--font-sans) !important;
+}
+
+.insight-detail p {
+  color: #6a1b9a; /* Slightly lighter purple for text */
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-family: var(--font-sans) !important;
+}
+
+.insight-detail ul,
+.insight-detail ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  font-family: var(--font-sans) !important;
+}
+
+.insight-detail li {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-sans) !important;
+}

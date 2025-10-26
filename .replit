@@ -1,0 +1,68 @@
+run = "npm run dev"
+modules = ["nodejs-20:v8-20230920-bd784b9"]
+hidden = [".config", "package-lock.json"]
+entrypoint = "src/App.tsx"
+
+[nix]
+channel = "stable-24_05"
+onBoot = "npm i -g npm@latest"
+
+[unitTest]
+language = "nodejs"
+
+[deployment]
+deploymentTarget = "static"
+# Use the simplified build command that skips TypeScript and content building
+build = ["sh", "-c", "npm run build:replit"]
+publicDir = "dist"
+run = ["sh", "-c", "npm run preview"]
+
+# Update rewrites to properly handle assets from Vite build
+[[deployment.rewrites]]
+from = "/assets/*"
+to = "/assets/*"
+
+[[deployment.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
+[env]
+VITE_WORDPRESS_BASE_URL = "https://alaaalmallah.com/content/wp-json/wp/v2"
+VITE_SITE_BASE_URL = "https://alaaalmallah.com/content/"
+VITE_PUBLIC_URL = "https://www.alaaalmallah.com"
+NODE_ENV = "development"
+CHOKIDAR_USEPOLLING = "true"
+SKIP_TYPESCRIPT_CHECK = "true"
+
+[workflows]
+runButton = "Run"
+
+[[workflows.workflow]]
+name = "Deploy"
+author = 35808875
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+# Use the simplified build command for deployment
+args = "npm run build:replit"
+
+[[workflows.workflow]]
+name = "Run"
+author = 35808875
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm install"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+
+[agent]
+expertMode = true

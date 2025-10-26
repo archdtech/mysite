@@ -1,0 +1,51 @@
+The issue you’re experiencing—where https://alaaalmallah.com/ loads your site correctly, but alaaalmallah.com/ (without the https://) takes you to a completely different website—typically happens due to one or more of the following reasons:
+
+Why This Happens
+DNS Misconfiguration: The domain without the protocol (http/https) might be pointing to a different server or IP address than the one with https. This can happen if the DNS records (A, CNAME, etc.) for the root domain and the www or https versions are not set up identically.
+
+Web Server Redirects or .htaccess Rules: Your web server (Apache, Nginx, etc.) or a .htaccess file may have redirect rules that send traffic from the non-https version to another site, either intentionally or due to a misconfiguration.
+
+Hosting Panel Redirects: If you use cPanel or a similar hosting panel, there may be a redirect set up for the root domain that points elsewhere.
+
+Expired or Incorrect SSL/TLS Setup: If only the https version is configured on your server, and the http version is not, some hosts may redirect http traffic to a default or parked page, or even another site.
+
+Domain Forwarding at Registrar: Sometimes, domain registrars have forwarding or parking settings that can cause this behavior if not configured properly.
+
+How to Fix It
+Check DNS Records
+
+Log in to your domain registrar or DNS provider.
+
+Ensure both alaaalmallah.com and www.alaaalmallah.com point to the same IP address as your hosting server.
+
+Review Redirects in Hosting Panel
+
+If you use cPanel, go to the “Redirects” section and look for any redirects set for alaaalmallah.com. Remove or correct any that point to the wrong destination.
+
+Inspect .htaccess or Server Config
+
+Open your site’s .htaccess file (if using Apache) or the server block (if using Nginx).
+
+Look for any redirect rules that might send traffic from the root domain to another site. Remove or correct them.
+
+Check Domain Registrar Forwarding
+
+Some registrars have domain forwarding settings. Make sure there are no active forwards for alaaalmallah.com to another site.
+
+Clear Caches
+
+After making changes, clear your browser cache and flush your DNS cache to ensure you’re seeing the latest version.
+
+Test Both Versions
+
+After fixing, test both https://alaaalmallah.com/ and http://alaaalmallah.com/ (and with/without www) to ensure they all go to your intended site.
+
+Summary Table
+Step	What to Check/Do
+DNS Records	Both domains point to same IP
+Hosting Redirects	No incorrect redirects in cPanel/hosting panel
+.htaccess/Server	No misconfigured redirect rules
+Registrar Forward	No unwanted domain forwarding
+Caches	Clear browser and DNS cache
+Testing	Test all domain versions
+If you follow these steps, you should be able to resolve the issue and ensure all versions of your domain point to your correct website. If the problem persists, contact your hosting provider or registrar for further assistance.

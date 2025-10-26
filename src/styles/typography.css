@@ -1,0 +1,30 @@
+/* Headers with system fonts (font-body) */
+h1, h2, h3, h4,
+.section-title,
+.card-header,
+.methodology-title {
+  font-family: theme('fontFamily.body');
+}
+
+/* Content with Helvetica Neue (font-sans) */
+p,
+li,
+.description,
+.benefits-text,
+.methodology-description,
+.quote-text,
+.target-audience-item,
+input,
+textarea,
+button {
+  font-family: theme('fontFamily.sans');
+}
+
+/* Override for specific components */
+.font-body {
+  font-family: theme('fontFamily.body') !important;
+}
+
+.font-sans {
+  font-family: theme('fontFamily.sans') !important;
+}

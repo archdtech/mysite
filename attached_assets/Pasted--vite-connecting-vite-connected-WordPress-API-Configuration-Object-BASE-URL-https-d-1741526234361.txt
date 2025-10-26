@@ -1,0 +1,50 @@
+[vite] connecting...
+[vite] connected.
+WordPress API Configuration: 
+Object {BASE_URL: "https://dimact.com/content/wp-json/wp/v2", SITE_BASE_URL: "https://dimact.com/content/", PUBLIC_URL: "https://www.alaaalmallah.com"}
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+Cannot read properties of undefined (reading 'replace')
+Cannot read properties of undefined (reading 'replace')
+The above error occurred in the <PortfolioGallery> component:
+
+    at PortfolioGallery (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/portfolio/PortfolioGallery.tsx:13:36)
+    at Portfolio (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/pages/Portfolio.tsx:18:35)
+    at RenderedRoute (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4069:5)
+    at Routes (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4539:5)
+    at main
+    at div
+    at Layout (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/Layout.tsx:17:19)
+    at Router (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4482:15)
+    at BrowserRouter (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:5228:5)
+    at Provider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-TZTTFQYV.js?v=cc158fdb:54:15)
+    at TooltipProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=cc158fdb:2203:5)
+    at QueryClientProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@tanstack_react-query.js?v=cc158fdb:2801:3)
+    at _a (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-helmet-async.js?v=cc158fdb:624:5)
+    at App (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/App.tsx:47:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+at PortfolioGallery (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/portfolio/PortfolioGallery.tsx:13:36)
+at Portfolio (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/pages/Portfolio.tsx:18:35)
+at RenderedRoute (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4069:5)
+at Routes (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4539:5)
+at main
+at div
+at Layout (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/components/Layout.tsx:17:19)
+at Router (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:4482:15)
+at BrowserRouter (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-router-dom.js?v=cc158fdb:5228:5)
+at Provider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/chunk-TZTTFQYV.js?v=cc158fdb:54:15)
+at TooltipProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=cc158fdb:2203:5)
+at QueryClientProvider (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/@tanstack_react-query.js?v=cc158fdb:2801:3)
+at _a (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/node_modules/.vite/deps/react-helmet-async.js?v=cc158fdb:624:5)
+at App (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/src/App.tsx:47:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+at t.value (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:17465)
+at new t (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:12630)
+at t.value (https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:32766)
+at https://3c85214d-3c1c-42f3-bce1-c70aa9fb0c33-00-1co3gi2ubveq8.worf.replit.dev/__replco/static/devtools/eruda/3.2.3/eruda.js:2:34400
+Cannot read properties of undefined (reading 'replace')

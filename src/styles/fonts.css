@@ -1,0 +1,31 @@
+/* 247 Grotesk Font Family */
+@font-face {
+  font-family: '247 Grotesk';
+  src: url('/fonts/247-grotesk/247Grotesk-Regular.woff2') format('woff2'),
+       url('/fonts/247-grotesk/247Grotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: '247 Grotesk';
+  src: url('/fonts/247-grotesk/247Grotesk-Medium.woff2') format('woff2'),
+       url('/fonts/247-grotesk/247Grotesk-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: '247 Grotesk';
+  src: url('/fonts/247-grotesk/247Grotesk-Bold.woff2') format('woff2'),
+       url('/fonts/247-grotesk/247Grotesk-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* You'll need to place the actual 247 Grotesk font files in the public/fonts/247-grotesk directory */
+/* The font files should be named according to the paths specified above */
+/* If your font files have different names, update the paths accordingly */

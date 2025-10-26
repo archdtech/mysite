@@ -1,0 +1,211 @@
+// This file is now a compatibility layer that imports from the new modular portfolio system
+// For new code, import directly from 'utils/portfolio' instead
+
+import { 
+  fixImageUrl, 
+  isReplit, 
+  PORTFOLIO_BASE, 
+  checkImageExists, 
+  getReliableImageUrl,
+  getAssetBaseUrl,
+  getEnvironmentAwareImageUrl
+} from './image-utils';
+
+// Re-export from portfolio modules
+import { folderImageMap, addFolderToImageMap, getFolderImages } from './portfolio/image-maps';
+import { 
+  resetPortfolioCache, 
+  clearPortfolioCache, 
+  getCachedFolders,
+  setCachedFolders,
+  getCachedImages,
+  setCachedImages,
+  getCachedThumbnails,
+  setCachedThumbnails
+} from './portfolio/cache';
+import { 
+  getArtCaption, 
+  getExhibitionSketchesCaption, 
+  getCitysoulCaption, 
+  getOrnamoderCaption, 
+  getBeautyflowCaption, 
+  getCountrysideCaption,
+  getWebdevCaption,
+  getCaptionGenerator,
+  folderCaptionGenerators 
+} from './portfolio/caption-generators';
+import { formatFolderName, getFolderConfig } from './portfolio/folder-config';
+import { PortfolioImage, FolderCaptionGenerator } from './portfolio/types';
+
+// Cache for portfolio folders and thumbnails
+let portfolioFoldersCache: string[] = [];
+let portfolioImagesCache: Record<string, PortfolioImage[]> = {};
+let portfolioThumbnailsCache: Record<string, string[]> = {};
+
+// Reset the portfolio cache to ensure fresh data
+resetPortfolioCache();
+
+/**
+ * Verifies portfolio images and logs the results
+ */
+export function verifyPortfolioImages(): void {
+  console.log('Verifying portfolio images...');
+  
+  // Check each folder and its images
+  Object.entries(folderImageMap).forEach(([folder, images]) => {
+    console.log(`Folder: ${folder} has ${images.length} images configured`);
+    
+    // Verify each image in the folder
+    images.forEach(image => {
+      const path = `/images/portfolio/${folder}/${image}`;
+      const img = new Image();
+      
+      img.onload = () => {
+        console.log(`✓ Image verified: ${path}`);
+      };
+      
+      img.onerror = () => {
+        console.error(`✗ Image failed to load: ${path}`);
+      };
+      
+      // Use getEnvironmentAwareImageUrl instead of getReliableImageUrl to avoid Promise issues
+      img.src = getEnvironmentAwareImageUrl(path);
+    });
+  });
+}
+
+// Call verification on module load
+verifyPortfolioImages();
+
+/**
+ * Gets a list of available portfolio folders
+ * Dynamically scans the directory structure to find all portfolio folders
+ */
+export function getPortfolioFolders(): string[] {
+  // Check if we have cached folders
+  if (portfolioFoldersCache.length > 0) {
+    return portfolioFoldersCache;
+  }
+
+  try {
+    // Use Vite's import.meta.glob to get all directories in the portfolio folder
+    const portfolioDirectories = import.meta.glob('/images/portfolio/*/', { eager: true });
+    
+    // Extract folder names from paths
+    const folders = Object.keys(portfolioDirectories).map(path => {
+      // Extract folder name from path like '/images/portfolio/web-design/'
+      const match = path.match(/\/images\/portfolio\/([^\/]+)\//);
+      return match ? match[1] : null;
+    }).filter(Boolean) as string[];
+    
+    // Log the detected folders for debugging
+    console.log('Detected portfolio folders:', folders);
+    
+    // If we found folders, cache and return them
+    if (folders.length > 0) {
+      portfolioFoldersCache = folders;
+      return folders;
+    }
+  } catch (error) {
+    console.error('Error detecting portfolio folders:', error);
+  }
+
+  // Fallback to default folders if dynamic detection fails
+  // These folders should match what actually exists in the public/images/portfolio directory
+  const defaultFolders = ['web-design', 'branding', 'webdev', 'illustrations', 'photography', 'ui-ux', 'Art', 'TEchart', 'exhibition_sketches', 'citysoul', 'Ornamoder', 'beautyflow', 'cside'];
+  portfolioFoldersCache = defaultFolders;
+  return defaultFolders;
+}
+
+/**
+ * Gets thumbnails for a specific portfolio folder
+ * Uses a reliable approach that only loads known images
+ */
+export function getPortfolioThumbnails(folder: string): string[] {
+  console.log(`Getting thumbnails for folder: ${folder}`);
+  
+  // Get the known images for this folder from our mapping
+  const knownImages = getFolderImages(folder);
+  
+  if (knownImages.length === 0) {
+    console.warn(`No known images for folder: ${folder}`);
+    return [];
+  }
+  
+  // Map the known images to their full paths
+  const thumbnails = knownImages.map(image => {
+    const path = `/images/portfolio/${folder}/${image}`;
+    console.log(`Adding thumbnail: ${path}`);
+    return path;
+  });
+  
+  return thumbnails;
+}
+
+/**
+ * Gets all images for a portfolio folder
+ * Uses a reliable approach that only loads known images
+ */
+export function getPortfolioImages(folderName: string): PortfolioImage[] {
+  console.log(`Getting images for folder: ${folderName}`);
+  
+  // Check if we have cached images for this folder
+  if (portfolioImagesCache[folderName] && portfolioImagesCache[folderName].length > 0) {
+    console.log(`Using cached images for ${folderName}`);
+    return portfolioImagesCache[folderName];
+  }
+  
+  const images: PortfolioImage[] = [];
+  
+  // Get the known images for this folder from our mapping
+  const knownImages = getFolderImages(folderName);
+  
+  if (knownImages.length === 0) {
+    console.warn(`No known images for folder: ${folderName}`);
+    return [];
+  }
+  
+  // Get the caption generator for this folder
+  const captionGenerator = getCaptionGenerator(folderName);
+  
+  // Generate image objects for each known file
+  knownImages.forEach(filename => {
+    const url = `/images/portfolio/${folderName}/${filename}`;
+    
+    // Generate a caption using the appropriate caption generator
+    const caption = captionGenerator(filename);
+    
+    images.push({
+      url,
+      caption,
+      width: 800, // Default width
+      height: 600 // Default height
+    });
+  });
+  
+  // Cache the result
+  portfolioImagesCache[folderName] = [...images];
+  
+  console.log(`Generated ${images.length} image objects for ${folderName}`);
+  return images;
+}
+
+// Re-export these functions for components that import from portfolio-utils
+export { fixImageUrl, checkImageExists, getReliableImageUrl, getAssetBaseUrl, isReplit };
+
+// Export formatFolderName as getFolderDisplayName for backward compatibility
+export { formatFolderName as getFolderDisplayName };
+
+// Export everything needed for backward compatibility
+export {
+  folderImageMap,
+  resetPortfolioCache,
+  clearPortfolioCache,
+  PortfolioImage,
+  getArtCaption,
+  getExhibitionSketchesCaption,
+  getCitysoulCaption,
+  getOrnamoderCaption,
+  getBeautyflowCaption,
+  getCountrysideCaption
+};

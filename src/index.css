@@ -1,0 +1,595 @@
+@import './styles/fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for thumbnails */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+/* Z-index utilities to ensure proper layering */
+.z-lightbox {
+  z-index: 100;
+}
+
+.z-normal {
+  z-index: 10;
+}
+
+/* Ensure links are clickable */
+a, button, .cursor-pointer {
+  position: relative;
+  z-index: 20;
+}
+
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* For Firefox */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #888 #f1f1f1;
+}
+
+/* Text shadow for better readability on image backgrounds */
+.text-shadow {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  :root {
+    --background: 240 20% 3%;
+    --foreground: 0 0% 100%;
+    --card: 240 20% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 20% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 255 80% 80%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 30% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 30% 50%;
+    --muted-foreground: 240 30% 90%;
+    --accent: 240 30% 95%;
+    --accent-foreground: 240 20% 3%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 30% 50%;
+    --input: 240 30% 50%;
+    --ring: 240 30% 50%;
+    --radius: 0.5rem;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Helvetica Neue', sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+/* Folder Thumbnail Animation Styles */
+.folder-thumbnail-fade-enter {
+  opacity: 0;
+}
+.folder-thumbnail-fade-enter-active {
+  opacity: 1;
+  transition: opacity 1000ms ease-in-out;
+}
+.folder-thumbnail-fade-exit {
+  opacity: 1;
+}
+.folder-thumbnail-fade-exit-active {
+  opacity: 0;
+  transition: opacity 1000ms ease-in-out;
+}
+
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01" on, "ss02" on, "cv01" on, "cv02" on;
+  }
+
+  /* Typography System */
+  /* Headers with system fonts */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  /* Apply 247 Grotesk only to h1 and h2 */
+  h1, h2 {
+    font-family: '247 Grotesk', sans-serif !important;
+  }
+
+  /* Content with Helvetica Neue */
+
+/* Lightbox styles */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox-overlay {
+  pointer-events: auto !important;
+  cursor: default;
+}
+
+.lightbox-overlay img {
+  max-height: 85vh;
+  max-width: 85vw;
+  object-fit: contain;
+}
+
+.lightbox-overlay button {
+  pointer-events: auto !important;
+  z-index: 60;
+}
+
+  p,
+  li,
+  .description,
+  .benefits-text,
+  .methodology-description,
+  .quote-text,
+  .target-audience-item {
+    @apply leading-relaxed;
+  }
+
+  /* Form elements */
+  input,
+  textarea,
+  button {
+    @apply font-sans;
+  }
+
+  /* Typography utility classes */
+
+/* Static Project Pages Styling */
+.ultiro-project {
+  font-family: 'Roboto', sans-serif !important;
+}
+
+/* Portfolio loading animation */
+.portfolio-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(0, 0, 0, 0.1);
+  border-bottom-color: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: portfolio-loading-rotation 1s linear infinite;
+}
+
+@keyframes portfolio-loading-rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+.ultiro-project img {
+  transition: opacity 0.3s ease;
+  max-width: 100%;
+}
+
+.placeholder-img {
+  opacity: 0.7;
+  background-color: #1a1a1a;
+  background-image: url('/placeholder.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 80px;
+  min-height: 200px;
+}
+
+.ultiro-project h1 {
+  font-family: '247 Grotesk', sans-serif !important;
+  font-weight: 700;
+}
+
+.ultiro-project h2 {
+  font-family: '247 Grotesk', sans-serif !important;
+  font-weight: 600;
+  color: #000000;
+}
+
+.ultiro-project h3 {
+  font-family: 'Roboto', sans-serif !important;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #000000;
+}
+
+.ultiro-project p {
+  font-family: 'Roboto', sans-serif !important;
+  line-height: 1.5;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+  .font-body {
+    font-family: var(--font-body) !important;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Existing styles */
+  .glass-card {
+    @apply bg-black/20 backdrop-blur-lg border border-primary/20 rounded-2xl shadow-lg;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-6 md:px-12;
+  }
+
+  .fade-in {
+    @apply opacity-0 translate-y-4 transition-all duration-700 ease-out;
+  }
+
+  .fade-in.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  /* UltIRO Project specific styles */
+  .ultiro-project {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Roboto', sans-serif !important;
+    color: #333;
+  }
+
+  .ultiro-project img {
+    max-width: 100vw;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+  }
+
+  .ultiro-project h1, 
+  .ultiro-project h2, 
+  .ultiro-project h3 {
+    font-family: 'Roboto', sans-serif !important;
+  }
+
+  .ultiro-project p {
+    font-family: 'Roboto', sans-serif !important;
+    line-height: 1.6;
+  }
+
+  .ultiro-showcase img {
+    display: block;
+    width: 100%;
+  }
+
+  .ultiro-showcase .grid {
+    display: grid;
+    gap: 0;
+  }
+
+
+  /* Reset root container padding for UltIRO project */
+  .ultiro-project-container {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Fix main container for UltIRO project */
+  body:has(.ultiro-project) #root,
+  body:has(.ultiro-project) main,
+  body:has(.ultiro-project) .main-container {
+    max-width: 100vw !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  
+  /* UltIRO Project specific styles */
+  .ultiro-project {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Roboto', sans-serif !important;
+    color: #333;
+  }
+
+  .ultiro-project img {
+    max-width: 100vw;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+  }
+
+  .ultiro-project h1, 
+  .ultiro-project h2, 
+  .ultiro-project h3 {
+    font-family: 'Roboto', sans-serif !important;
+  }
+
+  .ultiro-project p {
+    font-family: 'Roboto', sans-serif !important;
+    line-height: 1.6;
+  }
+
+  .ultiro-showcase img {
+    display: block;
+    width: 100%;
+  }
+
+  .ultiro-showcase .grid {
+    display: grid;
+    gap: 0;
+  }
+
+  /* Fix potential overflow issues */
+  body, html {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* EQIRO Project specific styles */
+  .eqiro-project {
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Roboto', sans-serif !important;
+    color: #333;
+  }
+
+  .eqiro-project img {
+    max-width: 100vw;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+  }
+
+  .eqiro-project h1, 
+  .eqiro-project h2, 
+  .eqiro-project h3 {
+    font-family: 'Roboto', sans-serif !important;
+  }
+
+  .eqiro-project p {
+    font-family: 'Roboto', sans-serif !important;
+    line-height: 1.6;
+  }
+
+  .eqiro-showcase img {
+    display: block;
+    width: 100%;
+  }
+
+  .eqiro-showcase .grid {
+    display: grid;
+    gap: 0;
+  }
+
+  /* Reset root container padding for EQIRO project */
+  .eqiro-project-container {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Fix main container for EQIRO project */
+  body:has(.eqiro-project) #root,
+  body:has(.eqiro-project) main,
+  body:has(.eqiro-project) .main-container {
+    max-width: 100vw !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .portfolio-gallery-image {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .lightbox-image {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .lightbox-image.fade-in {
+    @apply opacity-0 scale-95;
+  }
+
+  /* Image navigation animation */
+  @keyframes fadeInZoom {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .lightbox-image {
+    animation: fadeInZoom 0.3s ease-out;
+  }
+
+  /* Lightbox styling */
+  .lightbox-overlay {
+    z-index: 9999;
+  }
+
+  .lightbox-image {
+    transition: opacity 0.15s ease;
+  }
+
+  .lightbox-image-animating {
+    opacity: 0.7;
+  }
+
+  /* Thumbnail styling */
+  .lightbox-thumbnails {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-thumbnail {
+    width: 60px;
+    height: 60px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .lightbox-thumbnail.active {
+    border-color: white;
+    transform: scale(1.05);
+  }
+
+  /* Scrollbar styling */
+
+  /* Lightbox styles */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.lightbox-container {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.lightbox-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  transition: transform 0.2s ease-out;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 30px;
+  padding: 10px 15px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.lightbox-prev {
+  left: -60px;
+}
+
+.lightbox-next {
+  right: -60px;
+}
+
+.lightbox-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.lightbox-thumbnail {
+  width: 60px;
+  height: 60px;
+  border: 2px solid transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.lightbox-thumbnail.active {
+  border-color: white;
+}
+
+.lightbox-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-open .portfolio-item {
+  display: none;
+}
+}
