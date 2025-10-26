@@ -30,6 +30,10 @@ to = "/index.html"
 localPort = 3000
 externalPort = 80
 
+[[ports]]
+localPort = 5000
+externalPort = 80
+
 [env]
 VITE_WORDPRESS_BASE_URL = "https://alaaalmallah.com/content/wp-json/wp/v2"
 VITE_SITE_BASE_URL = "https://alaaalmallah.com/content/"
@@ -39,7 +43,7 @@ CHOKIDAR_USEPOLLING = "true"
 SKIP_TYPESCRIPT_CHECK = "true"
 
 [workflows]
-runButton = "Run"
+runButton = "Project"
 
 [[workflows.workflow]]
 name = "Deploy"
@@ -63,6 +67,27 @@ args = "npm install"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Dev Server"
+
+[[workflows.workflow]]
+name = "Dev Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [agent]
 expertMode = true
